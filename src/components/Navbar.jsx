@@ -25,7 +25,7 @@ const Navbar = () => {
         { name: 'Contact', href: '/contact' },
     ];
 
-    const MotionLink = motion(Link);
+    const MotionLink = motion.create(Link);
 
     return (
         <motion.nav

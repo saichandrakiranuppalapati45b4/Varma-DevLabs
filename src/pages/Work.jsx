@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
-import { projects } from '../data/projects';
+import { supabase } from '../lib/supabase';
 
 const ParallaxImage = ({ src, alt }) => {
     const ref = useRef(null);
@@ -58,8 +58,8 @@ const ProjectHero = ({ project, index }) => {
                         className="relative z-10 perspective-1000"
                     >
                         <Link to={`/work/${project.slug}`}>
-                            <div className="bg-[#0F1115] p-2 md:p-4 rounded-[4rem] shadow-4xl shadow-black/10 overflow-hidden border border-white/5 relative aspect-[4/5] group/card">
-                                <ParallaxImage src={project.heroImage} alt={project.title} />
+                            <div className="bg-[#0F1115] p-2 md:p-4 rounded-[4rem] shadow-4xl shadow-black/10 overflow-hidden border border-white/4 relative aspect-[4/5] group/card">
+                                <ParallaxImage src={project.hero_image} alt={project.title} />
                                 
                                 {/* Overlay Reveal */}
                                 <div className="absolute inset-x-8 bottom-8 z-20 translate-y-full group-hover/card:translate-y-0 transition-transform duration-700 ease-[0.16,1,0.3,1]">
@@ -110,7 +110,7 @@ const ProjectHero = ({ project, index }) => {
 
                     {/* Tags */}
                     <div className="flex flex-wrap gap-3 mb-16">
-                        {['Branding', 'Product', 'Development'].map((tag) => (
+                        {(project.tag ? [project.tag] : ['Branding', 'Product', 'Development']).map((tag) => (
                             <span key={tag} className="px-4 py-2 border border-neutral-dark/5 rounded-full text-[10px] font-black uppercase tracking-widest text-neutral-dark/40 hover:bg-neutral-dark hover:text-white transition-all cursor-default">
                                 {tag}
                             </span>
@@ -133,6 +133,26 @@ const ProjectHero = ({ project, index }) => {
 };
 
 const Work = () => {
+    const [projects, setProjects] = React.useState([]);
+    const [loading, setLoading] = React.useState(true);
+
+    React.useEffect(() => {
+        const fetchProjects = async () => {
+            try {
+                const { data } = await supabase
+                    .from('projects')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+                if (data) setProjects(data);
+            } catch (error) {
+                console.error('Error fetching projects:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchProjects();
+    }, []);
+
     const { scrollYProgress } = useScroll();
     const portfolioX = useTransform(scrollYProgress, [0, 1], ["0%", "-30%"]);
     const curatedRotate = useTransform(scrollYProgress, [0, 1], [0, 360]);

@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowRight, BarChart3 } from 'lucide-react';
-import { projects } from '../data/projects';
+import { supabase } from '../lib/supabase';
 
 const fadeIn = {
   initial: { opacity: 0, y: 30 },
@@ -13,7 +13,40 @@ const fadeIn = {
 
 const CaseStudy = () => {
     const { slug } = useParams();
-    const project = projects.find(p => p.slug === slug);
+    const [project, setProject] = React.useState(null);
+    const [loading, setLoading] = React.useState(true);
+
+    React.useEffect(() => {
+        const fetchProject = async () => {
+            setLoading(true);
+            try {
+                const { data, error } = await supabase
+                    .from('projects')
+                    .select('*')
+                    .eq('slug', slug)
+                    .single();
+                
+                if (data) setProject(data);
+                if (error) console.error('Error fetching project:', error);
+            } catch (err) {
+                console.error('Fetch error:', err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchProject();
+    }, [slug]);
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-[#F8F9FA]">
+                <div className="text-center">
+                    <div className="w-16 h-16 border-4 border-brand-primary border-t-transparent rounded-full animate-spin mx-auto mb-8"></div>
+                    <h1 className="text-xl font-black mb-8 tracking-tighter opacity-20 uppercase animate-pulse italic">Decoding Legacy Systems...</h1>
+                </div>
+            </div>
+        );
+    }
 
     if (!project) {
         return (
@@ -27,7 +60,7 @@ const CaseStudy = () => {
     }
 
     return (
-        <div className="bg-[#F8F9FA] min-h-screen pt-24 font-['Plus_Jakarta_Sans']">
+        <div className="bg-[#F8F9FA] min-h-screen pt-24 font-['Plus_Jakarta_Sans'] relative">
             {/* 1. Project Hero */}
             <section className="px-6 md:px-12 py-12 md:py-16 max-w-7xl mx-auto">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start mb-20">
@@ -71,7 +104,7 @@ const CaseStudy = () => {
                         className="relative lg:mt-6"
                     >
                         <div className="bg-[#0F1115] p-5 rounded-[3rem] shadow-4xl overflow-hidden border border-white/5 relative aspect-[5/4]">
-                            <img src={project.heroImage} alt={project.title} className="w-full h-full object-cover rounded-[2rem] shadow-2xl" />
+                            <img src={project.hero_image} alt={project.title} className="w-full h-full object-cover rounded-[2rem] shadow-2xl" />
                         </div>
                     </motion.div>
                 </div>
@@ -214,20 +247,20 @@ const CaseStudy = () => {
                 <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-32 items-center">
                     <div className="relative z-10">
                         <motion.p {...fadeIn} className="text-brand-primary font-black uppercase tracking-[0.4em] text-[10px] mb-12 italic">Next Project</motion.p>
-                        <Link to={`/work/${project.nextProject.slug}`}>
+                        <Link to={`/work/${project.next_project.slug}`}>
                             <motion.h2 
                                 {...fadeIn}
                                 className="text-8xl md:text-[160px] font-black mb-16 tracking-tighter leading-[0.75] hover:text-brand-primary transition-all duration-1000 cursor-pointer"
                             >
-                                {project.nextProject.title.split(' ').map((word, i) => (
+                                {project.next_project.title.split(' ').map((word, i) => (
                                     <span key={i} className="block">{word}</span>
                                 ))}
                             </motion.h2>
                         </Link>
                         <motion.p {...fadeIn} className="text-neutral-dark/30 text-3xl mb-20 max-w-lg font-medium leading-relaxed tracking-tight italic">
-                            {project.nextProject.description}
+                            {project.next_project.description}
                         </motion.p>
-                        <Link to={`/work/${project.nextProject.slug}`}>
+                        <Link to={`/work/${project.next_project.slug}`}>
                             <motion.div 
                                 whileHover={{ x: 20 }}
                                 className="inline-flex items-center gap-8 text-2xl font-black group px-12 py-6 border-[3px] border-neutral-dark/5 rounded-full hover:bg-neutral-dark hover:text-white hover:border-neutral-dark transition-all duration-700 shadow-xl"
@@ -246,7 +279,7 @@ const CaseStudy = () => {
                     >
                         <div className="relative w-full max-w-2xl aspect-[4/5]">
                             <div className="absolute inset-0 bg-brand-primary/5 rounded-full blur-[150px] animate-pulse"></div>
-                            <img src={project.nextProject.image} alt={project.nextProject.title} className="w-full h-full object-cover rounded-[6rem] shadow-5xl relative z-10 border border-white/40" />
+                            <img src={project.next_project.image} alt={project.next_project.title} className="w-full h-full object-cover rounded-[6rem] shadow-5xl relative z-10 border border-white/40" />
                         </div>
                     </motion.div>
                 </div>

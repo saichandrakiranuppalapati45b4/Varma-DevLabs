@@ -136,7 +136,7 @@ const Services = () => {
     ];
 
     return (
-        <div className="bg-[#F9FAFB] pt-32 pb-20 font-['Plus_Jakarta_Sans'] overflow-hidden">
+        <div className="bg-[#F9FAFB] pt-32 pb-20 font-['Plus_Jakarta_Sans'] overflow-hidden relative">
             {/* 1. Hero Section */}
             <section className="px-6 md:px-12 py-24 text-center max-w-5xl mx-auto">
                 <motion.div 

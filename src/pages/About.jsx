@@ -91,7 +91,7 @@ const About = () => {
     ];
 
     return (
-        <div className="bg-[#F9FAFB] pt-32 pb-20 font-['Plus_Jakarta_Sans']">
+        <div className="bg-[#F9FAFB] pt-32 pb-20 font-['Plus_Jakarta_Sans'] relative">
             {/* 1. Hero Section */}
             <section className="px-6 md:px-12 py-20 max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
                 <motion.div 
