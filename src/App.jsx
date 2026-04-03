@@ -2,24 +2,29 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-route
 import { AnimatePresence, motion } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
-import Home from './pages/Home';
-import Work from './pages/Work';
-import CaseStudy from './pages/CaseStudy';
-import Services from './pages/Services';
-import About from './pages/About';
-import Contact from './pages/Contact';
-import SignIn from './pages/SignIn';
-import AdminDashboard from './pages/AdminDashboard';
-import AdminProjects from './pages/AdminProjects';
-import AdminLeads from './pages/AdminLeads';
-import AdminStaff from './pages/AdminStaff';
-import AdminStaffNew from './pages/AdminStaffNew';
-import AdminLab from './pages/AdminLab';
-import AdminNewProject from './pages/AdminNewProject';
-import AdminNewLead from './pages/AdminNewLead';
-import AdminNewExperiment from './pages/AdminNewExperiment';
-import AdminSettings from './pages/AdminSettings';
-import AdminProfile from './pages/AdminProfile';
+import Home from './pages/public/Home';
+import Work from './pages/public/Work';
+import CaseStudy from './pages/public/CaseStudy';
+import Services from './pages/public/Services';
+import About from './pages/public/About';
+import Contact from './pages/public/Contact';
+import SignIn from './pages/public/SignIn';
+import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminProjects from './pages/admin/AdminProjects';
+import AdminLeads from './pages/admin/AdminLeads';
+import AdminStaff from './pages/admin/AdminStaff';
+import AdminStaffNew from './pages/admin/AdminStaffNew';
+import AdminLab from './pages/admin/AdminLab';
+import AdminNewProject from './pages/admin/AdminNewProject';
+import AdminNewLead from './pages/admin/AdminNewLead';
+import AdminNewExperiment from './pages/admin/AdminNewExperiment';
+import AdminSettings from './pages/admin/AdminSettings';
+import AdminProfile from './pages/admin/AdminProfile';
+import TeamDashboard from './pages/team/TeamDashboard';
+import TeamProduction from './pages/team/TeamProduction';
+import TeamTimeTracking from './pages/team/TeamTimeTracking';
+import TeamSettings from './pages/team/TeamSettings';
+import TeamCollabHub from './pages/team/TeamCollabHub';
 import ScrollToTop from './components/ScrollToTop';
 import SmoothScroll from './components/SmoothScroll';
 import CustomCursor from './components/CustomCursor';
@@ -33,8 +38,9 @@ const pageVariants = {
 function AppContent() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const isTeamRoute = location.pathname.startsWith('/team');
   const isSignInPage = location.pathname === '/signin';
-  const hideGlobalLayout = isAdminRoute || isSignInPage;
+  const hideGlobalLayout = isAdminRoute || isTeamRoute || isSignInPage;
 
   return (
     <div className="flex flex-col min-h-screen relative">
@@ -96,6 +102,21 @@ function AppContent() {
             } />
             <Route path="/admin/profile" element={
               <motion.div {...pageVariants}><AdminProfile /></motion.div>
+            } />
+            <Route path="/team" element={
+              <motion.div {...pageVariants}><TeamDashboard /></motion.div>
+            } />
+            <Route path="/team/production" element={
+              <motion.div {...pageVariants}><TeamProduction /></motion.div>
+            } />
+            <Route path="/team/time-tracking" element={
+              <motion.div {...pageVariants}><TeamTimeTracking /></motion.div>
+            } />
+            <Route path="/team/settings" element={
+              <motion.div {...pageVariants}><TeamSettings /></motion.div>
+            } />
+            <Route path="/team/collab-hub" element={
+              <motion.div {...pageVariants}><TeamCollabHub /></motion.div>
             } />
           </Routes>
         </AnimatePresence>

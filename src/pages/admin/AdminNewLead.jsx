@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
     Plus, 
@@ -29,10 +29,10 @@ import {
     Share2,
     Search
 } from 'lucide-react';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
 
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 import { useNavigate } from 'react-router-dom';
 
 const SectionHeader = ({ icon: Icon, title }) => (
@@ -44,7 +44,7 @@ const SectionHeader = ({ icon: Icon, title }) => (
     </div>
 );
 
-const AdvisorBadge = ({ name, role, load, img, active, onAssign }) => (
+const DeveloperBadge = ({ name, role, load, img, active, onAssign }) => (
     <div className={`p-4 rounded-2xl border flex items-center gap-4 transition-all hover:shadow-md cursor-pointer
         ${active ? 'bg-white border-brand-primary ring-1 ring-brand-primary/20' : 'bg-neutral-bg/30 border-transparent'}
     `}>
@@ -67,7 +67,8 @@ const AdvisorBadge = ({ name, role, load, img, active, onAssign }) => (
 const AdminNewLead = () => {
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
-    const [assignedAdvisors, setAssignedAdvisors] = useState(['Marcus Chen']);
+    const [staff, setStaff] = useState([]);
+    const [assignedDevelopers, setAssignedDevelopers] = useState([]);
     const [formData, setFormData] = useState({
         name: '',
         contact_person: '',
@@ -81,8 +82,23 @@ const AdminNewLead = () => {
         source: 'Website Inquiry'
     });
 
-    const toggleAdvisor = (name) => {
-        setAssignedAdvisors(prev => 
+    useEffect(() => {
+        const fetchStaff = async () => {
+            const { data, error } = await supabase
+                .from('team_members')
+                .select('*');
+            if (data) {
+                setStaff(data);
+                // Optionally select the first one by default
+                if (data.length > 0) setAssignedDevelopers([data[0].name]);
+            }
+            if (error) console.error('Staff fetch error:', error);
+        };
+        fetchStaff();
+    }, []);
+
+    const toggleDeveloper = (name) => {
+        setAssignedDevelopers(prev => 
             prev.includes(name) ? prev.filter(a => a !== name) : [...prev, name]
         );
     };
@@ -106,7 +122,7 @@ const AdminNewLead = () => {
                     category: formData.category,
                     status: 'New',
                     value: formData.value,
-                    curator: assignedAdvisors[0] || 'Aryan Varma',
+                    curator: assignedDevelopers.join(', ') || 'Aryan Varma',
                     created_at: new Date().toISOString()
                 }]);
 
@@ -122,13 +138,13 @@ const AdminNewLead = () => {
     };
 
     return (
-        <div className="flex min-h-screen bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
                 
-                <main className="p-8 overflow-y-auto">
+                <main className="flex-grow p-8 overflow-y-auto" data-lenis-prevent>
                     {/* Page Header */}
                     <div className="flex justify-between items-end mb-12">
                         <div>
@@ -325,45 +341,35 @@ const AdminNewLead = () => {
                                 </div>
                             </section>
 
-                            {/* Advisor Assignment */}
+                            {/* Developer Assignment */}
                             <section className="bg-white p-8 rounded-[2rem] border border-neutral-border/20 shadow-sm relative overflow-hidden">
                                 <div className="flex justify-between items-center mb-8">
                                     <div className="flex items-center gap-3">
                                         <Users className="w-5 h-5 text-brand-primary" />
-                                        <h3 className="text-xl font-black text-neutral-dark tracking-tight">Assign Advisors</h3>
+                                        <h3 className="text-xl font-black text-neutral-dark tracking-tight">Assign Developers</h3>
                                     </div>
                                     <Search className="w-4 h-4 text-neutral-dark/20" />
                                 </div>
                                 <div className="space-y-4">
-                                    <AdvisorBadge 
-                                        name="Marcus Chen" 
-                                        role="System Architect" 
-                                        load={40} 
-                                        img="/team/team_marcus.png" 
-                                        active={assignedAdvisors.includes('Marcus Chen')}
-                                        onAssign={() => toggleAdvisor('Marcus Chen')}
-                                    />
-                                    <AdvisorBadge 
-                                        name="Sarah Kong" 
-                                        role="Lead Curator" 
-                                        load={85} 
-                                        img="/team/team_sarah.png" 
-                                        active={assignedAdvisors.includes('Sarah Kong')}
-                                        onAssign={() => toggleAdvisor('Sarah Kong')}
-                                    />
-                                    <AdvisorBadge 
-                                        name="Alex Rivera" 
-                                        role="Growth Strategist" 
-                                        load={60} 
-                                        img="/Aryan_Varma.png" 
-                                        active={assignedAdvisors.includes('Alex Rivera')}
-                                        onAssign={() => toggleAdvisor('Alex Rivera')}
-                                    />
+                                    {staff.map((member) => (
+                                        <DeveloperBadge 
+                                            key={member.id}
+                                            name={member.name} 
+                                            role={member.role} 
+                                            load={member.load} 
+                                            img={member.img} 
+                                            active={assignedDevelopers.includes(member.name)}
+                                            onAssign={() => toggleDeveloper(member.name)}
+                                        />
+                                    ))}
+                                    {staff.length === 0 && (
+                                        <p className="text-[11px] text-neutral-dark/40 italic">No developers found in database.</p>
+                                    )}
                                 </div>
                                 <div className="mt-8 pt-8 border-t border-neutral-bg flex items-center justify-between">
                                     <div>
                                         <p className="text-[8px] font-black text-neutral-dark/20 uppercase tracking-widest mb-1 italic">Assigned Count</p>
-                                        <p className="text-[12px] font-black text-neutral-dark tracking-tight">{assignedAdvisors.length} Specialists</p>
+                                        <p className="text-[12px] font-black text-neutral-dark tracking-tight">{assignedDevelopers.length} Specialists</p>
                                     </div>
                                     <p className="text-[11px] font-black text-brand-primary tracking-tight px-3 py-1 bg-indigo-50 rounded-lg">High-Trust Ready</p>
                                 </div>

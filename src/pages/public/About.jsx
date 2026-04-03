@@ -105,7 +105,7 @@ const About = () => {
                         The <span className="text-brand-primary">Studio</span>
                     </h1>
                     <p className="text-neutral-dark/40 text-xl leading-relaxed font-medium max-w-xl italic tracking-tight">
-                        Varma DevLabs is a boutique digital collective specializing in crafting bespoke software solutions that bridge the gap between architectural purity and poetic user experience.
+                        DevLabs is a boutique digital collective specializing in crafting bespoke software solutions that bridge the gap between architectural purity and poetic user experience.
                     </p>
                 </motion.div>
                 <motion.div 

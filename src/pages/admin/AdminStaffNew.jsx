@@ -24,10 +24,10 @@ import {
     Upload,
     ImagePlus
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 import { useNavigate, Link } from 'react-router-dom';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
 
 /* ───── Skill Tag Component ───── */
 const SkillTag = ({ name, onRemove }) => (
@@ -201,7 +201,7 @@ const AdminStaffNew = () => {
 
             // 3. Save staff profile to the staff table
             const { error: staffError } = await supabase
-                .from('staff')
+                .from('team_members')
                 .insert([{
                     name: formData.name,
                     role: formData.role,
@@ -234,13 +234,13 @@ const AdminStaffNew = () => {
     };
 
     return (
-        <div className="flex min-h-screen bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
                 
-                <main className="p-8 overflow-y-auto">
+                <main className="flex-grow p-8 overflow-y-auto" data-lenis-prevent>
                     {/* Page Header */}
                     <div className="mb-12">
                         <span className="text-[10px] font-black text-brand-primary uppercase tracking-[0.4em] mb-3 block italic">
@@ -250,7 +250,7 @@ const AdminStaffNew = () => {
                             Curate New <span className="text-brand-primary">Talent</span>
                         </h2>
                         <p className="text-neutral-dark/40 text-[14px] font-medium max-w-2xl leading-relaxed">
-                            Integrate a new specialist into the Varma ecosystem. Define their role, expertise, and initial project trajectory.
+                            Integrate a new specialist into the DevLabs ecosystem. Define their role, expertise, and initial project trajectory.
                         </p>
                     </div>
 
@@ -380,7 +380,7 @@ const AdminStaffNew = () => {
                                             type="text" 
                                             value={formData.portfolio}
                                             onChange={(e) => setFormData({...formData, portfolio: e.target.value})}
-                                            placeholder="https://varmalabs.design/portfolio" 
+                                            placeholder="https://devlabs.design/portfolio" 
                                             className="w-full px-6 py-4 bg-neutral-bg border-none rounded-xl text-[13px] font-medium text-neutral-dark placeholder:text-neutral-dark/25 focus:ring-2 focus:ring-brand-primary/20 transition-all outline-none"
                                         />
                                     </div>

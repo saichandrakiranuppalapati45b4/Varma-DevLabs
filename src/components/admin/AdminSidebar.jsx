@@ -22,7 +22,7 @@ const AdminSidebar = () => {
     React.useEffect(() => {
         const fetchAdmin = async () => {
             const { data } = await supabase
-                .from('staff')
+                .from('team_members')
                 .select('*')
                 .eq('name', 'Aryan Varma')
                 .single();
@@ -41,11 +41,11 @@ const AdminSidebar = () => {
     ];
 
     return (
-        <aside className="w-72 bg-white border-r border-neutral-border/50 h-screen sticky top-0 flex flex-col p-8 font-['Plus_Jakarta_Sans']">
+        <aside className="w-72 bg-white border-r border-neutral-border/50 h-screen sticky top-0 flex flex-col p-8 font-['Plus_Jakarta_Sans'] shrink-0 z-50">
             {/* Logo */}
             <div className="mb-8">
                 <Link to="/admin" className="block group">
-                    <h1 className="text-xl font-black text-brand-primary tracking-tighter transition-all group-hover:scale-105">Varma DevLabs</h1>
+                    <h1 className="text-xl font-black text-brand-primary tracking-tighter transition-all group-hover:scale-105">DevLabs</h1>
                     <span className="text-[10px] font-black uppercase tracking-[0.4em] text-neutral-dark/30 italic">ADMIN PORTAL</span>
                 </Link>
             </div>

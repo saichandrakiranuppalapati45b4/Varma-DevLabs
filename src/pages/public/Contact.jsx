@@ -1,4 +1,4 @@
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 
 const fadeIn = {
   initial: { opacity: 0, y: 20 },
@@ -105,7 +105,7 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h4 className="text-sm font-black text-neutral-dark/30 uppercase tracking-widest mb-1">Email Us</h4>
-                                    <p className="text-xl font-black text-neutral-dark hover:text-brand-primary transition-colors cursor-pointer tracking-tight">hello@varmadevlabs.com</p>
+                                    <p className="text-xl font-black text-neutral-dark hover:text-brand-primary transition-colors cursor-pointer tracking-tight">hello@devlabs.com</p>
                                 </div>
                             </div>
 

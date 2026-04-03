@@ -29,10 +29,10 @@ import {
     ChevronRight,
     X
 } from 'lucide-react';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
 
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 import { useNavigate } from 'react-router-dom';
 
 const SectionLabel = ({ title, subtitle }) => (
@@ -99,13 +99,13 @@ const AdminNewExperiment = () => {
     };
 
     return (
-        <div className="flex min-h-screen bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
                 
-                <main className="p-8 overflow-y-auto">
+                <main className="flex-grow p-8 overflow-y-auto">
                     {/* Lumina Foundry Branding */}
                     <div className="mb-10 flex items-center gap-3">
                         <span className="text-[10px] font-black text-brand-primary uppercase tracking-[0.4em] italic pr-4 border-r border-neutral-border/20">Lumina Foundry</span>

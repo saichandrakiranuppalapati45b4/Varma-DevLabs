@@ -297,7 +297,7 @@ const Services = () => {
                                 Ready to Build Something <br />Extraordinary?
                             </h2>
                             <p className="text-lg md:text-xl opacity-60 mb-12 max-w-xl mx-auto font-medium tracking-tight italic">
-                                Join the league of forward-thinking brands partner with Varma DevLabs.
+                                Join the league of forward-thinking brands partner with DevLabs.
                             </p>
                             <motion.button 
                                 whileHover={{ scale: 1.1, boxShadow: "0 20px 40px rgba(0,0,0,0.3)" }}

@@ -16,9 +16,9 @@ import {
     ArrowUpRight
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
-import { supabase } from '../lib/supabase';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
+import { supabase } from '../../lib/supabase';
 
 const FeaturedProjectCard = ({ project }) => {
     if (!project) return null;
@@ -191,13 +191,13 @@ const AdminProjects = () => {
     const featuredProject = projects.find(p => p.featured) || projects[0];
     const gridProjects = projects.filter(p => p.id !== featuredProject?.id);
     return (
-        <div className="flex min-h-screen bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
                 
-                <main className="p-8 overflow-y-auto">
+                <main className="flex-grow p-8 overflow-y-auto" data-lenis-prevent>
                     {/* Header Section */}
                     <div className="flex justify-between items-end mb-12">
                         <div>

@@ -47,8 +47,8 @@ const Navbar = () => {
                         className="flex items-center gap-2 cursor-pointer"
                     >
                         <img
-                            src="/Varma DevLabs.png"
-                            alt="Varma DevLabs Logo"
+                            src="/DevLabs.png"
+                            alt="DevLabs Logo"
                             className="h-8 md:h-10 w-auto object-contain"
                         />
                     </motion.div>

@@ -14,9 +14,9 @@ import {
     Activity,
     Beaker
 } from 'lucide-react';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
-import { supabase } from '../lib/supabase';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
+import { supabase } from '../../lib/supabase';
 
 const StatCard = ({ title, value, icon: Icon, trend, color }) => (
     <motion.div 
@@ -112,7 +112,7 @@ const AdminDashboard = () => {
 
                 // Fetch Admin
                 const { data } = await supabase
-                    .from('staff')
+                    .from('team_members')
                     .select('*')
                     .eq('name', 'Aryan Varma')
                     .single();
@@ -209,13 +209,13 @@ const AdminDashboard = () => {
     }, []);
 
     return (
-        <div className="flex min-h-screen bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
-
-                <main className="p-8 overflow-y-auto">
+                
+                <main className="flex-grow p-8 overflow-y-auto" data-lenis-prevent>
                     {/* Welcome Greeting */}
                     <div className="mb-12">
                         <motion.h2 

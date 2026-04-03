@@ -25,9 +25,9 @@ import {
     Target,
     Plus
 } from 'lucide-react';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
-import { supabase } from '../lib/supabase';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
+import { supabase } from '../../lib/supabase';
 
 const Badge = ({ children, color }) => (
     <span className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase tracking-widest ${color}`}>
@@ -121,7 +121,7 @@ const AdminProfile = () => {
             try {
                 // Fetch Admin
                 const { data: adminData } = await supabase
-                    .from('staff')
+                    .from('team_members')
                     .select('*')
                     .eq('name', 'Aryan Varma')
                     .single();
@@ -153,13 +153,13 @@ const AdminProfile = () => {
         fetchProfileData();
     }, []);
     return (
-        <div className="flex min-h-screen bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
                 
-                <main className="flex-grow overflow-y-auto">
+                <main className="flex-grow p-8 overflow-y-auto" data-lenis-prevent>
                     {/* Executive Hero */}
                     <section className="relative h-[320px] bg-linear-to-br from-[#0F172A] to-[#1E293B] overflow-hidden">
                         <div className="absolute inset-0 bg-[url('/grain.png')] opacity-10 mix-blend-overlay"></div>
@@ -309,7 +309,7 @@ const AdminProfile = () => {
 
                         {/* Footer */}
                          <footer className="pt-20 border-t border-neutral-border/20 flex justify-between items-center text-[10px] font-black text-neutral-dark/30 uppercase tracking-widest opacity-50">
-                            <p>© 2024 Varma DevLabs Executive Core. All rights reserved.</p>
+                            <p>© 2024 DevLabs Executive Core. All rights reserved.</p>
                             <div className="flex gap-8">
                                 <button className="hover:text-brand-primary transition-colors">Digital Ethics Policy</button>
                                 <button className="hover:text-brand-primary transition-colors">Laboratory Protocol</button>

@@ -20,8 +20,8 @@ import {
     Activity,
     AlertCircle
 } from 'lucide-react';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
 
 const SectionHeader = ({ title, color }) => (
     <div className="flex items-center gap-3 mb-8">
@@ -110,13 +110,13 @@ const IntegrationItem = ({ name, status, info, icon: Icon, color, warning }) => 
 
 const AdminSettings = () => {
     return (
-        <div className="flex min-h-screen bg-[#F8F9FB] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
                 
-                <main className="p-12 overflow-y-auto">
+                <main className="flex-grow p-8 overflow-y-auto" data-lenis-prevent>
                     {/* Header Label and Title */}
                     <div className="mb-14">
                         <span className="bg-[#E9EEF5] text-[#475569] text-[9px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-lg mb-6 inline-block">System Control Center</span>
@@ -151,8 +151,8 @@ const AdminSettings = () => {
                                 </div>
                                 <div className="bg-white p-8 rounded-[2rem] border border-neutral-border/10 shadow-sm flex flex-col flex-grow">
                                     <div className="flex-grow">
-                                        <MemberRow name="Julian Vance" email="julian@varmalabs.dev" role="ARCHITECT" avatar="/team/team_marcus.png" />
-                                        <MemberRow name="Elena Moretti" email="elena@varmalabs.dev" role="CURATOR" avatar="/team/team_sarah.png" />
+                                        <MemberRow name="Julian Vance" email="julian@devlabs.dev" role="ARCHITECT" avatar="/team/team_marcus.png" />
+                                        <MemberRow name="Elena Moretti" email="elena@devlabs.dev" role="CURATOR" avatar="/team/team_sarah.png" />
                                         <div className="flex items-center justify-between py-6 opacity-30 italic">
                                             <div className="flex items-center gap-4">
                                                 <div className="w-10 h-10 rounded-full bg-neutral-bg flex items-center justify-center text-neutral-dark/20 border-2 border-dashed border-neutral-border/30">
@@ -222,7 +222,7 @@ const AdminSettings = () => {
 
                     {/* Footer */}
                     <div className="mt-24 pt-10 border-t border-neutral-border/20 flex flex-wrap justify-between items-center gap-8 mb-10 pb-10">
-                        <p className="text-[10px] font-bold text-neutral-dark/20 uppercase tracking-widest">© 2024 VARMA DEVLABS CURATOR SYSTEM</p>
+                        <p className="text-[10px] font-bold text-neutral-dark/20 uppercase tracking-widest">© 2024 DevLabs CURATOR SYSTEM</p>
                         <div className="flex items-center gap-8">
                             <button className="text-[10px] font-bold text-neutral-dark/30 uppercase tracking-widest hover:text-brand-primary transition-colors">SECURITY DOCS</button>
                             <button className="text-[10px] font-bold text-neutral-dark/30 uppercase tracking-widest hover:text-brand-primary transition-colors">SYSTEM STATUS</button>

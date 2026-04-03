@@ -15,13 +15,13 @@ const Footer = () => {
                 <div className="flex flex-col items-center md:items-start text-center md:text-left">
                     <div className="flex items-center gap-2 mb-2">
                         <img
-                            src="/Varma DevLabs.png"
-                            alt="Varma DevLabs Logo"
+                            src="/DevLabs.png"
+                            alt="DevLabs Logo"
                             className="h-6 w-auto object-contain"
                         />
                     </div>
                     <p className="text-sm text-neutral-dark/60">
-                        © 2026 Varma DevLabs. Curating digital experiences.
+                        © 2026 DevLabs. Curating digital experiences.
                     </p>
                 </div>
 

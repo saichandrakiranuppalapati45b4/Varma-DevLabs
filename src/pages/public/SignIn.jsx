@@ -1,23 +1,16 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Users, Shield, ArrowRight, ArrowLeft, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Loader2, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 
 const SignIn = () => {
-    const [portal, setPortal] = useState('admin'); // Default to admin for now since that's what we're setting up
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [showPassword, setShowPassword] = useState(false);
     const navigate = useNavigate();
-
-    const portals = [
-        { id: 'client', name: 'Client', icon: User },
-        { id: 'team', name: 'Team', icon: Users },
-        { id: 'admin', name: 'Admin', icon: Shield },
-    ];
 
     const handleSignIn = async (e) => {
         e.preventDefault();
@@ -32,24 +25,22 @@ const SignIn = () => {
 
             if (authError) throw authError;
 
-            // If sign-in is successful, check if the user is an admin if they're on the admin portal
-            if (portal === 'admin') {
-                const { data: adminData, error: adminError } = await supabase
-                    .from('admin_users')
-                    .select('*')
-                    .eq('email', email)
-                    .single();
+            // Auto-detect role and route accordingly
+            const { data: adminData } = await supabase
+                .from('admin_users')
+                .select('*')
+                .eq('email', email)
+                .single();
 
-                if (adminError || !adminData) {
-                    throw new Error('Unauthorized: You do not have admin privileges.');
+            if (adminData) {
+                // Route admin roles to /admin, staff to /team
+                if (adminData.role === 'admin') {
+                    navigate('/admin');
+                } else {
+                    navigate('/team');
                 }
-            }
-
-            // Redirect based on portal
-            if (portal === 'admin') {
-                navigate('/admin'); // Placeholder for admin dashboard
             } else {
-                navigate('/'); // Redirect to home for now
+                navigate('/');
             }
         } catch (err) {
             setError(err.message);
@@ -89,7 +80,7 @@ const SignIn = () => {
                 className="mb-12 relative z-10"
             >
                 <Link to="/">
-                    <img src="/Varma DevLabs.png" alt="Varma DevLabs" className="h-10 md:h-12 w-auto mx-auto" />
+                    <img src="/DevLabs.png" alt="DevLabs" className="h-10 md:h-12 w-auto mx-auto" />
                 </Link>
                 <div className="w-12 h-1 bg-brand-purple mx-auto mt-4 rounded-full"></div>
             </motion.div>
@@ -174,32 +165,7 @@ const SignIn = () => {
                     </motion.button>
                 </form>
 
-                {/* Portal Switcher */}
-                <div className="mt-10 pt-8 border-t border-neutral-dark/5">
-                    <p className="text-[10px] font-black text-neutral-dark/20 uppercase tracking-[0.4em] text-center mb-6 italic">SWITCH PORTAL</p>
-                    <div className="grid grid-cols-3 gap-4">
-                        {portals.map((p) => (
-                            <button 
-                                key={p.id}
-                                onClick={() => setPortal(p.id)}
-                                className={`flex flex-col items-center gap-3 p-4 rounded-2xl transition-all duration-500 overflow-hidden relative group
-                                    ${portal === p.id ? 'bg-[#F0F5FF] border-2 border-brand-primary/20 shadow-md' : 'bg-[#F9FAFB] hover:bg-neutral-dark/5 border-2 border-transparent'}
-                                `}
-                            >
-                                <div className={`w-10 h-10 rounded-full flex items-center justify-center shadow-inner transition-all duration-500
-                                    ${portal === p.id ? 'bg-brand-primary text-white scale-110' : 'bg-neutral-dark/5 text-neutral-dark/40 group-hover:bg-neutral-dark/10 group-hover:scale-105'}
-                                `}>
-                                    <p.icon className="w-4 h-4" />
-                                </div>
-                                <span className={`text-[9px] font-black uppercase tracking-widest transition-colors
-                                    ${portal === p.id ? 'text-brand-primary font-black' : 'text-neutral-dark/40 group-hover:text-neutral-dark'}
-                                `}>
-                                    {p.name}
-                                </span>
-                            </button>
-                        ))}
-                    </div>
-                </div>
+
 
                 <div className="mt-8 text-center">
                     <p className="text-xs font-medium text-neutral-dark/40 italic">

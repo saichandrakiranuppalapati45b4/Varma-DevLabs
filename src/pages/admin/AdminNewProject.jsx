@@ -19,10 +19,10 @@ import {
     Layout,
     Activity
 } from 'lucide-react';
-import { supabase } from '../lib/supabase';
+import { supabase } from '../../lib/supabase';
 import { useNavigate } from 'react-router-dom';
-import AdminSidebar from '../components/admin/AdminSidebar';
-import AdminHeader from '../components/admin/AdminHeader';
+import AdminSidebar from '../../components/admin/AdminSidebar';
+import AdminHeader from '../../components/admin/AdminHeader';
 
 const RoadmapStep = ({ title, description, weeks, status }) => (
     <div className="flex gap-6 relative group">
@@ -130,13 +130,13 @@ const AdminNewProject = () => {
     };
 
     return (
-        <div className="flex min-h-screen bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
+        <div className="flex h-screen overflow-hidden bg-[#F0F2F5] font-['Plus_Jakarta_Sans']">
             <AdminSidebar />
             
-            <div className="flex-grow flex flex-col">
+            <div className="flex-grow flex flex-col h-screen overflow-hidden">
                 <AdminHeader />
                 
-                <main className="p-8 overflow-y-auto">
+                <main className="flex-grow p-8 overflow-y-auto">
                     {/* Page Header */}
                     <div className="flex justify-between items-end mb-12">
                         <div>

@@ -2,14 +2,16 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Code, Layout, Smartphone, Brain, Zap, Target, Heart } from 'lucide-react';
+import * as Sentry from '@sentry/react';
+import { supabase } from '../../lib/supabase';
 
 // Hero Image
-import heroShape from '../assets/hero_3d_visual_1774971999026.png';
+import heroShape from '../../assets/hero_3d_visual_1774971999026.png';
 // Impact Image
-import workspaceImg from '../assets/office_workspace_minimal_1774972023025.png';
+import workspaceImg from '../../assets/office_workspace_minimal_1774972023025.png';
 // Project Images
-import nexusImg from '../assets/nexus_analytics_mockup_1774972048940.png';
-import vogueImg from '../assets/vogue_bloom_mockup_1774972071717.png';
+import nexusImg from '../../assets/nexus_analytics_mockup_1774972048940.png';
+import vogueImg from '../../assets/vogue_bloom_mockup_1774972071717.png';
 
 const Magnetic = ({ children }) => {
     const ref = useRef(null);
@@ -122,7 +124,7 @@ const Home = () => {
                             }}
                             className="text-lg md:text-xl text-neutral-dark/70 mb-10 max-w-lg leading-relaxed"
                         >
-                            Varma DevLabs crafts high-performance websites, apps, and digital products for forward-thinking brands across the globe.
+                            DevLabs crafts high-performance websites, apps, and digital products for forward-thinking brands across the globe.
                         </motion.p>
                         
                         <motion.div 
@@ -382,7 +384,7 @@ const Home = () => {
                         </div>
                         
                         <blockquote className="text-3xl md:text-5xl font-black leading-tight text-center mb-20 italic tracking-tighter relative z-10">
-                            "Varma DevLabs didn't just build us a website; they engineered a platform that redefined our digital identity. The precision is simply peerless."
+                            "DevLabs didn't just build us a website; they engineered a platform that redefined our digital identity. The precision is simply peerless."
                         </blockquote>
 
                         <div className="flex flex-col items-center gap-8 relative z-10">
@@ -445,8 +447,27 @@ const Home = () => {
                 </div>
             </motion.section>
 
+
+            {/* 8. Sentry Verification (Subtle) */}
+            <div className="py-20 opacity-20 hover:opacity-100 transition-opacity flex justify-center">
+                <ErrorButton />
+            </div>
         </div>
     );
 };
+
+// Add this button component to your app to test Sentry's error tracking
+function ErrorButton() {
+  return (
+    <button
+      onClick={() => {
+        throw new Error('This is your first error!');
+      }}
+      className="text-[10px] font-black uppercase tracking-[0.5em] border border-black/10 px-6 py-3 rounded-full hover:bg-black hover:text-white transition-all"
+    >
+      Break the world
+    </button>
+  );
+}
 
 export default Home;
